@@ -1,0 +1,25 @@
+[package]
+name = "tree-sitter-wasm-loader"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Lazy, thread-safe loading of Tree-sitter grammars compiled to WebAssembly"
+publish = false
+
+[lib]
+path = "src/tree_sitter_wasm_loader.rs"
+
+[dependencies]
+futures.workspace = true
+log.workspace = true
+parking_lot.workspace = true
+thiserror.workspace = true
+tree-sitter.workspace = true
+
+[dev-dependencies]
+tree-sitter-json = "0.24.8"
+tree-sitter-toml-ng = "0.7.0"
+
+[lints]
+workspace = true

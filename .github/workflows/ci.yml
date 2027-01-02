@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: Install WASI SDK
+        run: ./scripts/bootstrap-wasi-sdk.sh
+      - name: Format
+        run: cargo fmt --all -- --check
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Test
+        env:
+          REQUIRE_WASI_SDK: "1"
+        run: cargo test --workspace --all-targets --locked
+      - name: Demo
+        run: cargo run -p tree-sitter-wasm-loader --example minimal_editor

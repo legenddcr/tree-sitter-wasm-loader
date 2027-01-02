@@ -1,0 +1,27 @@
+[package]
+name = "ts-wasm-build"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Build and validate Tree-sitter grammars as WebAssembly modules with WASI SDK clang"
+publish = false
+
+[lib]
+path = "src/ts_wasm_build.rs"
+
+[[bin]]
+name = "ts-wasm-build"
+path = "src/main.rs"
+
+[dependencies]
+clap.workspace = true
+tempfile.workspace = true
+thiserror.workspace = true
+tree-sitter-wasm-loader.workspace = true
+
+[dev-dependencies]
+futures.workspace = true
+
+[lints]
+workspace = true
