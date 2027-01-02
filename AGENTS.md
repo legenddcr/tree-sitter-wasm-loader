@@ -1,6 +1,6 @@
 # AGENTS.md
 
-This repository is an independent, Agent-friendly Rust workspace for dynamically loading Tree-sitter grammars compiled to WebAssembly. Read `README.md`, `docs/DESIGN.md`, and `docs/EDITOR_INTEGRATION.md` before changing architecture or public APIs.
+This repository is an independent, Agent-friendly Rust workspace for dynamically loading Tree-sitter grammars compiled to WebAssembly. Read `README.md`, `docs/DESIGN.md`, `docs/EDITOR_INTEGRATION.md`, and `docs/BENCHMARK.md` before changing architecture, public APIs, or benchmark methodology.
 
 ## Environment and setup
 
@@ -23,7 +23,7 @@ Run these before claiming work is done:
 ./scripts/test.sh                 # bootstrap check + cargo fmt --check + clippy -D warnings + cargo test --workspace --all-targets
 ./scripts/build-fixtures.sh       # only when fixture grammar sources/compiler flags changed
 cargo run -p tree-sitter-wasm-loader --example minimal_editor
-cargo run --release -p tree-sitter-wasm-loader --example tree_sitter_benchmark -- --mode all --size-kib 1024 --iterations 20
+cargo run --release -p tree-sitter-wasm-loader --example tree_sitter_benchmark -- --mode all --size-kib 1024 --iterations 20  # when benchmark code or dependencies change
 ```
 
 Useful narrower commands:
@@ -60,6 +60,8 @@ cargo run -p ts-wasm-build -- validate --name json --wasm fixtures/wasm/json.was
 - Use full words for names; avoid abbreviations such as `q` for queue.
 - Prefer editing existing files over creating many small modules.
 - Public API changes require doc comments and test coverage.
+- `README.md` is bilingual (Chinese and English); keep both language sections in sync when updating user-facing docs.
+- Project license is Apache-2.0. Fixtures under `fixtures/grammars/` keep their upstream MIT `LICENSE` and provenance `README.md`; do not remove those notices. Implement against public tree-sitter/Wasmtime APIs; do not copy code from GPL or otherwise license-incompatible sources.
 
 ## Non-obvious invariants (do not break)
 
@@ -87,6 +89,6 @@ C++ scanners (`scanner.cc` / `scanner.cpp`) are intentionally rejected by the bu
 
 - Runtime behavior changes: update `registry.rs` / `parser_pool.rs`, add integration tests in `loader_integration.rs` (concurrency, removal/supersede, failure caching, native precedence, parser reuse/incremental parsing).
 - Builder changes: update `ts_wasm_build.rs`, add tests in `build_integration.rs`; then run `./scripts/build-fixtures.sh` and re-verify prebuilt fixtures load.
-- Docs/API drift: update `README.md`, `docs/DESIGN.md`, `docs/EDITOR_INTEGRATION.md`, and doc comments together.
+- Docs/API drift: update `README.md` (Chinese and English sections), `docs/DESIGN.md`, `docs/EDITOR_INTEGRATION.md`, `docs/BENCHMARK.md` when relevant, and doc comments together.
 - If a test involving the gated spawner needs to observe in-flight loading, use the `GatedSpawner` pattern in `loader_integration.rs` rather than sleeps.
 - Dependency changes: `Cargo.lock` is committed; verify `cargo test --workspace --all-targets --locked` works.
